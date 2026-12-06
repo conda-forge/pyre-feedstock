@@ -1,4 +1,4 @@
-{% set version = "1.14.0" %}
+{% set version = "1.15.0" %}
 
 package:
   name: pyre
@@ -6,13 +6,13 @@ package:
 
 source:
   - url: https://github.com/pyre/pyre/archive/v{{ version }}.tar.gz
-    sha256: 142b8d3aaa047aef831397c1c8de254a2d4e362d5efd52ac7141dc7c7a2bc684
+    sha256: 2858d1ef59c169726951ba88cb64d627c2cbc2d7a5cc5e7811d2f863cb8dfc38
     patches:
 
 build:
-  number: 1
-  # the python floor is 3.11 as of v1.13.0
-  skip: true  # [win or py<311 or python_impl == 'pypy']
+  number: 0
+  # the python floor is 3.12 as of v1.15.0
+  skip: true  # [win or py<312 or python_impl == 'pypy']
   # the project templates under share/ are python files with placeholders, which do not
   # compile; leaving them out lets conda-build write the bytecode of every module
   skip_compile_pyc:
@@ -22,7 +22,7 @@ requirements:
   build:
     - python                                 # [build_platform != target_platform]
     - cross-python_{{ target_platform }}     # [build_platform != target_platform]
-    - pybind11                               # [build_platform != target_platform]
+    - pybind11 >=3                           # [build_platform != target_platform]
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
@@ -31,7 +31,8 @@ requirements:
   host:
     - hdf5
     - numpy
-    - pybind11
+    # the cmake build of v1.15.0 requires pybind11 3
+    - pybind11 >=3
     - python
     - zip
   run:
