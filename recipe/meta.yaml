@@ -1,4 +1,4 @@
-{% set version = "1.15.0" %}
+{% set version = "1.15.1" %}
 
 package:
   name: pyre
@@ -6,7 +6,7 @@ package:
 
 source:
   - url: https://github.com/pyre/pyre/archive/v{{ version }}.tar.gz
-    sha256: 2858d1ef59c169726951ba88cb64d627c2cbc2d7a5cc5e7811d2f863cb8dfc38
+    sha256: a268c1d9130ee6a9b1e3004389820fceb1b3d189483ba5726d26f1d7d84c919f
     patches:
 
 build:
